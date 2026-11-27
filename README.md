@@ -264,6 +264,8 @@ Windows 数据随安装目录保存：
 
 ## 源码与验证
 
+源码目录沿用工程名 [NefGpsTrack](sources/NefGpsTrack/1.5.2/)。手机定位记录在 [android](sources/NefGpsTrack/1.5.2/android/)，电脑端在 [windows](sources/NefGpsTrack/1.5.2/windows/)，共享实现和测试分别在 [shared](sources/NefGpsTrack/1.5.2/shared/) 与 [qa](sources/NefGpsTrack/1.5.2/qa/)。
+
 ```text
 sources/NefGpsTrack/1.5.2/
   android/      定位服务、轨迹数据库、Android 应用和 Gradle Wrapper
