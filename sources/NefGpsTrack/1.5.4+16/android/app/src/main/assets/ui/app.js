@@ -187,7 +187,7 @@ function filteredTrips(){
   return (state.routes||[]).filter(r=>!day||tripDay(r.started)===day);
 }
 function updateBatch(){
-  $('#export-many').textContent='导出所选'+(selectedTrips.size?' · '+selectedTrips.size:'');
+  $('#export-many').textContent='导出'+(selectedTrips.size?' · '+selectedTrips.size:'');
   $('#export-many').disabled=!selectedTrips.size;
 }
 $('#trip-day').onchange=()=>{selectedTrips.clear();renderRoutes(filteredTrips());};
@@ -282,6 +282,9 @@ async function refresh(){
   document.body.classList.toggle('android',state.platform==='android');
   document.body.classList.toggle('windows',state.platform==='windows');
   if(state.platform==='windows'&&page==='record')switchPage('library');
+  const today=new Date();
+  $('#today').textContent=(today.getMonth()+1)+'月'+today.getDate()+'日  ·  星期'+WEEK[today.getDay()];
+  $('.hero-copy h2').textContent=state.finishing?'正在保存':state.active?'在路上':'今天，去哪里？';
   const recording=!!state.active&&!state.finishing;
   document.body.classList.toggle('recording',recording);
 
@@ -412,8 +415,8 @@ $$('#track-mode .seg').forEach(b=>b.onclick=()=>attempt(async()=>{
 function renderRoutes(routes){
   for(const id of selectedTrips)if(!routes.some(r=>r.id===id))selectedTrips.delete(id);
   updateBatch();
-  $('#pick-trips').textContent=routes.some(r=>r.state==='saved')&&routes.filter(r=>r.state==='saved').every(r=>selectedTrips.has(r.id))?'取消全选':$('#trip-day').value?'全选当天':'全选';
-  $('#route-count').textContent=`${routes.length}段旅程 · 原始数据与平滑路径一同保存`;
+  $('#pick-trips').textContent=routes.some(r=>r.state==='saved')&&routes.filter(r=>r.state==='saved').every(r=>selectedTrips.has(r.id))?'取消全选':'全选';
+  $('#route-count').textContent=`已收录${routes.length}段旅程`;
   const points=routes.reduce((sum,r)=>sum+(r.count||0),0);
   $('#stat-routes').textContent=routes.length;
   $('#stat-points').textContent=points;
@@ -449,7 +452,7 @@ function renderRoutes(routes){
     const body=document.createElement('div');body.className='route-body';
     const meta=document.createElement('p');meta.className='route-meta';
     const mp=document.createElement('span');mp.className='pill';mp.textContent=`${r.count} 个节点`;
-    const ms=document.createElement('span');ms.textContent=r.state==='recording'?'结束后自动平滑':'已保存到本机';
+    const ms=document.createElement('span');ms.textContent=r.state==='recording'?'记录中':r.mode==='single'?'单点':'连续轨迹';
     if(r.state==='error')ms.textContent=r.error||'请核对口令';
     meta.append(mp,ms);
     if(state.platform==='android'&&r.state==='saved'){

@@ -17,7 +17,7 @@
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 32 32" fill="none"><path d="M5 21.5c4.6 0 5.8-6.4 10.4-6.4S21.2 19 27 13.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="7" cy="21.3" r="2.6" fill="currentColor"/><circle cx="25.4" cy="12.8" r="4.2" stroke="currentColor" stroke-width="2.2"/></svg>
       </span>
-      <span class="brand-text">途记<small>沿途的位置，照片的记忆</small></span>
+      <span class="brand-text">途记<small>PHOTO JOURNAL</small></span>
     </div>
     <nav id="nav">
       <i class="nav-pill" aria-hidden="true"></i>
@@ -35,7 +35,7 @@
       </button>
     </nav>
     <div class="aside-foot">
-      <p>让每张照片<br>回到它发生的地方。</p>
+      <p>途记 · 摄影行记</p>
       <small>1.5.4+16 · 本机保存</small>
     </div>
   </aside>
@@ -72,12 +72,11 @@
 
         <div class="hero-top">
           <div class="hero-copy">
-            <span class="chip">每一次出发，都有迹可循</span>
-            <h2>去拍照吧，<br>沿途交给途记。</h2>
-            <p>开始记录，安心拍摄。<br>结束后，一段旅程自动收入路径库。</p>
+            <h2>今天，去哪里？</h2>
+            <time class="hero-date" id="today"></time>
           </div>
           <div class="sticker-plate hero-plate">
-            <img class="sticker hero-sticker" src="hachi-camera-sticker.png" alt="挂着相机挥手的小八贴纸">
+            <img class="sticker hero-sticker" src="hachi-camera-sticker.png" alt="抱着相机的小八">
           </div>
         </div>
 
@@ -98,8 +97,8 @@
           </div>
         </div>
 
-        <button id="single-action" class="ghost-wide">记录一个位置，用于补录</button>
-        <p class="muted hero-hint">单点补录只取当前位置；照片GPS时间按各自拍摄时间写入。</p>
+        <div class="quick"><button id="single-action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>单点记录</button>
+        <button id="show-clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>时间对齐</button></div>
       </div>
 
       <div class="section-head">
@@ -118,7 +117,7 @@
           <span class="mode-desc">约10秒记录 · 更细致的轨迹</span>
         </button>
       </div>
-      <button id="show-clock" class="soft">时间对齐 · 显示手机时钟</button>
+
       <p class="muted">锁屏记录前，请在设置中开启后台自启动与无限制电池策略。</p>
     </section>
 
@@ -127,16 +126,16 @@
       <div class="page-head">
         <div>
           <span class="eyebrow">ROUTE LIBRARY</span>
-          <h2>每段路，都值得留存</h2>
+          <h2>旅程手账</h2>
           <p class="muted" id="route-count">你的旅程将出现在这里</p>
         </div>
-        <button id="import" class="primary desktop">
-          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16.5V4.8M7.4 9.4 12 4.8l4.6 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.6 15.4v2.4a1.8 1.8 0 0 0 1.8 1.8h11.2a1.8 1.8 0 0 0 1.8-1.8v-2.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          导入CLP
-        </button>
+        <div class="sticker-plate xs"><img class="sticker note-sticker" src="hachi-camera-sticker.png" alt="小八贴纸"></div>
       </div>
 
-      <div class="tools desktop"><button class="soft" id="vault-open">设置CLP口令</button><span id="vault-status"></span></div>
+      <div class="tools desktop"><button id="import" class="primary desktop">
+          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16.5V4.8M7.4 9.4 12 4.8l4.6 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.6 15.4v2.4a1.8 1.8 0 0 0 1.8 1.8h11.2a1.8 1.8 0 0 0 1.8-1.8v-2.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          导入CLP
+        </button><button class="soft" id="vault-open">设置CLP口令</button><span id="vault-status"></span></div>
       <div class="tools mobile-only"><label>日期<input type="date" id="trip-day"></label>
         <button class="soft" id="pick-trips">全选当天</button><button class="soft" id="export-many">导出所选</button></div>
       <div class="stat-strip">
@@ -145,17 +144,14 @@
         <div><strong id="stat-latest">—</strong><span>最近记录</span></div>
       </div>
 
-      <div class="journey-note">
-        <div class="sticker-plate xs"><img class="sticker note-sticker" src="hachi-camera-sticker.png" alt="小八贴纸"></div>
-        <p>记录与收藏，都留在本机。<br>选一段旅程，回看沿途的每个位置。</p>
-      </div>
+      
 
       <div id="routes" class="route-grid"></div>
 
       <div id="empty" class="empty">
         <div class="sticker-plate lg"><img class="sticker empty-sticker" src="hachi-camera-sticker.png" alt="等待出发的小八贴纸"></div>
-        <h3>下一段旅程，从这里开始</h3>
-        <p>完成一次记录，或导入一份CLP轨迹。</p>
+        <h3>还没有路径</h3>
+        <p><span class="mobile-only">结束一次记录，路径就会保存在这里。</span><span class="desktop">设置口令后，拖入手机导出的CLP文件。</span></p>
       </div>
     </section>
 
@@ -164,8 +160,8 @@
       <div class="page-head">
         <div>
           <span class="eyebrow">PHOTO GEOTAGGING</span>
-          <h2>让照片与旅程相遇</h2>
-          <p class="muted">轨迹按拍摄时间计算位置；单点记录对所选照片使用同一位置。GPS日期与时间均按每张照片拍摄时刻转换为UTC，写入新的照片副本（支持 NEF / DNG / JPG / PNG / HEIC）。</p>
+          <h2>为照片标记位置</h2>
+          <p class="muted">按快门时间匹配轨迹，预览后写入GPS。</p>
         </div>
         <div class="sticker-plate sm"><img class="sticker photo-sticker" src="hachi-camera-sticker.png" alt="带着相机的小八贴纸"></div>
       </div>

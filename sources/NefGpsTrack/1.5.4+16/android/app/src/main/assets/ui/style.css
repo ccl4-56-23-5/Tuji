@@ -1,4 +1,4 @@
-/* 途记 1.5.2 双端界面样式
+/* 途记1.5.4+16 双端界面样式
    设计语言：蓝白手账 · 纸感卡片 + 轻玻璃 + 非线性动效
    维护：shared/ui 为唯一维护源，android/build-release.ps1 与 windows/build-windows.ps1 各自同步。 */
 
@@ -357,7 +357,7 @@ header{
 .recording .dial-ring{opacity:.9;border-style:dashed;animation:dial-spin 7s linear infinite}
 .recording .record-state i{animation:dot-breathe 2.6s var(--ease-soft) infinite}
 .recording .route-beacon{animation:beacon 2.8s var(--ease-soft) infinite}
-.recording .hero-sticker{animation:sticker-sway 4.6s var(--ease-soft) infinite;transform-origin:50% 88%}
+
 .recording .local-badge i{animation:dot-breathe 2.6s var(--ease-soft) infinite}
 
 /* ============ 7. 记录节奏 ============ */
@@ -794,7 +794,7 @@ dialog .danger:hover{background:linear-gradient(150deg,#cf6468,#a1393d)}
 .page.entering>*:nth-child(4){animation-delay:.16s}
 .page.entering>*:nth-child(5){animation-delay:.21s}
 .page.entering .hero-art .journey-line{animation:trace-in 1.25s var(--ease) .16s both}
-.page.entering .hero-plate{animation:plate-in .7s var(--spring) .1s both}
+
 .page.entering .dial{animation:dial-in .68s var(--spring) .14s both}
 dialog[open]{animation:dialog-in .42s var(--spring) both}
 dialog[open]::backdrop{animation:fade-in .3s var(--ease) both}
@@ -813,7 +813,7 @@ dialog[open]::backdrop{animation:fade-in .3s var(--ease) both}
 @keyframes dial-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 @keyframes dot-breathe{0%,100%{opacity:1;box-shadow:0 0 0 0 #2f86d84d}60%{opacity:.72;box-shadow:0 0 0 7px #2f86d800}}
 @keyframes hero-breathe{0%,100%{opacity:.55}60%{opacity:1}}
-@keyframes sticker-sway{0%,64%,100%{transform:rotate(6deg)}74%{transform:rotate(0deg)}86%{transform:rotate(9deg)}94%{transform:rotate(4deg)}}
+
 @keyframes dialog-in{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes notice-in{from{opacity:0;transform:translate(-50%,16px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 
@@ -1208,3 +1208,188 @@ body.windows dialog[open]{animation:tuji-in .2s cubic-bezier(.2,.75,.2,1)}
 #alignment label{display:grid;gap:6px;margin:14px 0}
 #alignment input{width:100%;min-width:0}
 #align-result,#camera-display{overflow-wrap:anywhere}
+/* Coastal travel journal. Keep the drawing static and the controls live. */
+:root{
+ --bg:#f7f6f0;--paper:#fffefa;--paper-soft:#faf9f4;--paper-sunk:#f1f3ec;
+ --ink:#243c49;--ink-strong:#173542;--muted:#566d75;--muted-soft:#667e84;
+ --brand:#176e77;--green:#176e77;--brand-deep:#125966;--brand-ink:#124953;--brand-hi:#389699;
+ --sky:#e5f3ee;--sky-2:#cce8df;--pale:#e6f3ed;--line:#dfe6df;--line-strong:#cad9d3;--line-soft:#e9ede6;
+ --sh-1:0 3px 10px #2e473909;--sh-2:0 8px 22px #254c4312;--r-lg:21px;
+ font-family:"MiSans VF","MiSans","Segoe UI","Microsoft YaHei UI",system-ui,sans-serif
+}
+body{background:var(--bg);color:var(--ink)}
+body::before,body::after,.hero-art,.hero-hint,.journey-note,.hero-copy p,.hero-copy .chip,.head-copy .eyebrow{display:none}
+header{background:var(--bg);backdrop-filter:none;margin-bottom:12px;padding:16px 0}
+h1{font-size:27px;letter-spacing:.03em;margin:0;color:var(--ink-strong)}
+h2,h3{letter-spacing:.01em}
+.eyebrow{color:var(--muted);letter-spacing:1.6px;font-weight:650}
+.local-badge{color:#34645d;background:none;border:0;font-size:12px;padding:4px}
+.local-badge i{background:#46a988;box-shadow:0 0 0 4px #dfeee3}
+aside{background:#fffef9;border-color:var(--line);backdrop-filter:none}
+.brand-mark{background:#166975;color:white;box-shadow:none}
+.brand-text small{font-size:11px;letter-spacing:1px}
+nav .nav-pill{background:#d9eee5;box-shadow:none;border:none}
+nav button.active{color:#0e5961}
+button,button.soft,input,select{border-color:var(--line-strong);border-radius:13px;box-shadow:none}
+input,select{background:#fcfcf9;color:var(--ink)}
+button.primary,.steps li.active b,.segmented button.active{background:#176875;color:white;box-shadow:none;border-color:transparent}
+button.primary:hover{background:#105461;box-shadow:0 6px 14px #16475026}
+button.soft{color:#175a61;background:#fffefa}
+button.soft:hover{background:#e4f2eb}
+:focus-visible{outline:3px solid #cc791f;outline-offset:3px}
+.panel,.route-card,.map-card,.empty{background:#fffefa;border:1px solid var(--line);box-shadow:var(--sh-1)}
+.sticker-plate,.sticker-plate.sm,.sticker-plate.lg,.sticker-plate.xs{background:transparent;border:none;border-radius:0;box-shadow:none;transform:none;overflow:visible;padding:0}
+.sticker-plate::before,.sticker-plate::after{display:none}
+.sticker-plate img{object-fit:contain;filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 3px 3px #163c4733)}
+#record .hero{display:flex;flex-direction:column;padding:0 0 15px;gap:12px;background:#fffefa;border:1px solid #e5e4d9;border-radius:26px;box-shadow:0 5px 16px #38443b0a}
+.hero .hero-top{display:block;position:relative;width:100%;height:clamp(174px,49vw,238px);background:linear-gradient(110deg,#fff7d7bd,transparent 56%),url(coast.png) 52% center/cover;overflow:hidden}
+.hero .hero-copy{position:absolute;left:6%;top:14%;width:58%}
+.hero-copy h2{font-size:clamp(23px,6vw,34px);font-weight:800;line-height:1.33;color:#173e4d;margin:0;letter-spacing:.01em;text-shadow:0 1px 8px #fff5db}
+.hero-date{display:block;color:#285365;font-weight:550;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+.hero .hero-plate{position:absolute;right:5%;bottom:4%;height:73%;width:36%;transform:none}
+.hero .dial-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;align-items:center;margin:0;padding:3px 17px}
+#record .dial{background:#176573;border-radius:17px;width:100%;height:76px;grid-column:1/-1;box-shadow:0 4px 0 #0b4a55;transform:none;padding:0 18px}
+#record .dial:active{transform:translateY(3px);box-shadow:0 1px 0 #0b4a55}
+#record .dial-face{display:flex;flex-direction:row;align-items:center;justify-content:space-between;width:100%;gap:5px}
+.dial-time{font-size:clamp(24px,6.6vw,34px);font-weight:620;letter-spacing:.01em}
+.dial-label{display:flex;align-items:center;gap:8px;font-size:15px;letter-spacing:.03em;font-weight:650}
+.dial-label:before{content:'';width:13px;height:13px;border-radius:50%;background:#ffca64;outline:1px solid #ffda88;outline-offset:3px;margin-right:4px}
+.recording #record .dial{background:#9b483c;box-shadow:0 4px 0 #71372b}
+.recording .dial-label:before{background:#fff;border-radius:3px;outline-color:white}
+.dial-ring,.dial-pulse{display:none}
+.record-state{grid-column:1/-1;justify-content:center;color:#396964;font-size:12px}
+.record-metrics{grid-column:1/-1;max-width:none;justify-self:stretch;gap:0}
+.record-metrics>div{padding:0 10px;background:none;border:0;border-radius:0;text-align:center}
+.record-metrics>div+div{border-left:1px solid var(--line)}
+.record-metrics strong{font-size:20px}
+.record-metrics span{font-size:12px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 16px;padding-top:12px;border-top:1px dashed #c9d6ce}
+.quick button{display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 4px;background:none;border:none;font-size:14px;font-weight:600;color:#185663}
+.quick button+button{border-left:1px solid var(--line);border-radius:0}
+.quick svg{width:20px;height:20px}
+.mode-grid{gap:12px}
+.mode-grid .mode{background:var(--paper);border-color:var(--line);border-radius:18px;box-shadow:none;min-height:108px}
+.mode-grid .mode.selected{background:#e0f0e7;border-color:#6aada0;box-shadow:none;color:var(--brand-ink)}
+.mode-grid .mode.selected:after{background-color:#176875}
+.mode .mode-ico,.setting-ico,.setting-ico.island{background:#e7f2ea;color:#216b69}
+.mode.selected .mode-ico{background:#196c70;color:white}
+.mode-grid .mode .mode-desc{font-size:12px;color:#51686e;line-height:1.45}
+#library .page-head,#photos .page-head{background:linear-gradient(90deg,#fff4d9 1%,#fff5dcd1 28%,#fffae500 64%),url(coast.png) center 54%/cover;border-radius:22px;padding:22px 26px;min-height:148px;position:relative;overflow:hidden;align-items:center;margin-bottom:18px}
+#library .page-head h2,#photos .page-head h2{font-size:23px;color:#193b48;line-height:1.3;margin:0}
+#library .page-head p,#photos .page-head p{color:#354e52;font-size:13px;line-height:1.55;max-width:27em;margin:8px 0 0}
+#library .page-head .eyebrow,#photos .page-head .eyebrow{display:none}
+#photos .sticker-plate.sm,#library .sticker-plate.xs{width:100px;height:110px;position:absolute;right:4%;bottom:8%}
+#library .stat-strip{background:#fffefa;border:1px solid var(--line);border-radius:18px;padding:14px 0;gap:0;box-shadow:var(--sh-1)}
+.stat-strip>div{background:none;border:0;box-shadow:none;border-radius:0;text-align:center;padding:1px 6px}
+.stat-strip>div+div{border-left:1px dashed #bfcfc8}
+.stat-strip strong{color:#194953;font-size:22px}
+.stat-strip span{font-size:12px}
+#library .tools{margin:14px 0;gap:9px}
+#library .tools button{font-size:13px;padding:10px 13px}
+#import{margin-left:auto}
+.route-card{border-radius:19px}
+.route-top{background:#fffefa;border-bottom:1px dashed #c1d4cf}
+.route-body{background:#fffefa}
+.route-title small,.route-meta{color:var(--muted)}
+.date-tile{background:#ffedcc;color:#804a21;border:1px solid #f8dbab;box-shadow:none}
+.date-tile span,.date-tile b{color:#784319}
+.route-body .actions button{border:none;background:#f0f5f0}
+.route-body .actions button:first-child{background:#166976;color:white}
+.route-body .actions .danger{background:#fff2eb;color:#99453c}
+.empty{padding:32px 16px}
+.empty .sticker-plate{display:none}
+.empty h3{margin-top:0}
+.steps li,.steps li.active,.steps li.done{background:none;border:none;box-shadow:none;padding:4px 0;border-radius:0}
+.steps{gap:16px;margin:20px 0}
+.steps li{color:var(--muted);font-size:14px}
+.steps li:after{content:'';height:1px;flex:1;background:var(--line-strong);margin-left:8px}
+.steps li:last-child:after{display:none}
+.steps li.active{color:var(--brand-deep)}
+.steps li b{background:#e4e9e3;color:#465f65;border-radius:50%;box-shadow:none}
+.photo-grid .panel{padding:22px}
+.photo-grid .field-group>label,.photo-grid .section-head h3{color:#203f49;font-weight:650}
+.photo-grid .muted,.photo-grid small,.photo-grid .tiny{color:#536970;line-height:1.6;font-size:12px}
+.photo-grid .tools{border-top:1px dashed #cbd8d1;padding-top:13px;gap:10px}
+.photo-grid .tools small{width:100%}
+.photo-grid .tools label{font-size:13px}
+.photo-grid .tools button,#vault-open{background:#edf5ef;border-color:#d6e8de}
+#photo-map-empty{background:linear-gradient(#fffdf1d9,#faf9eec4),url(coast.png) center/cover;color:var(--ink)}
+#photo-map-empty b{color:var(--ink)}
+#photo-map-empty span{color:#3f5961}
+.check.switch-line,.quality{background:#e8f1e9;border:0;color:#2a5552}
+#settings .page-head{border-bottom:1px dashed #bdcec4;padding-bottom:10px}
+#settings .page-head h2,#settings .page-head .eyebrow{display:none}
+.setting-body p{font-size:13px}
+.setting .actions button{background:#edf5ef;border:none}
+.setting:nth-child(2n) .setting-ico{background:#ffefd4;color:#8e5624}
+.cell{background:#f6f7ef;border-color:var(--line)}
+dialog{background:#fffef9;color:var(--ink);border:1px solid #e0e6dc;border-radius:22px}
+#phone-clock{background:#162a32;color:white;font-size:16px}
+#phone-clock p,#phone-clock h2{color:#f7f6e8}
+#clock-time{font-size:clamp(30px,10vw,48px);font-family:Consolas,monospace;color:#ffdb7f}
+#notice{background:#153f49}
+@media(min-width:721px){
+ aside{width:196px;padding:32px 14px;background:#163d49;color:#fffaf0}
+ .brand{align-items:center;gap:10px;padding:0 8px}
+ .brand-mark{background:#ffda83;color:#173e49}
+ .brand-text,.brand-text small,.aside-foot,.aside-foot small{color:#fff9eb}
+ .brand-text small,.aside-foot small{opacity:.75}
+ nav button{color:#c6dede}
+ nav .nav-pill{background:#f7f5e7}
+ nav button:hover:not(.active){background:#ffffff15;color:white}
+ nav button.active{color:#194c55}
+ main{padding:10px clamp(22px,3vw,52px) 44px}
+ .aside-foot{font-size:13px}
+ .aside-foot:before{content:'';display:block;width:104px;height:72px;background:url(coast.png) 70% center/cover;border:5px solid #fffdf3;transform:rotate(-6deg);margin:0 0 22px;box-shadow:0 6px 8px #092b3755}
+ #library .page-head>div:first-child,#photos .page-head>div:first-child{width:50%}
+ #record .hero{max-width:740px;margin:auto}
+}
+@media(max-width:720px){
+ .android header{margin:0;padding:14px 0}
+ .android h1{font-size:24px}
+ .android .page{padding-bottom:110px}
+ .android aside{background:#fffefa;box-shadow:0 -4px 22px #224a4010}
+ .android nav button{font-size:12px}
+ .android nav .nav-pill{border-radius:18px}
+ #library .page-head{min-height:132px;padding:16px;background-position:55% center;margin-bottom:10px}
+ #library .page-head>div:first-child{width:62%}
+ #library .page-head h2{font-size:21px}
+ #library .page-head p{font-size:12px;max-width:14em}
+ #library .sticker-plate.xs{width:27%;height:86%;right:4%}
+ #library .tools.mobile-only{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+ #library .tools input{padding:8px 4px;font-size:12px;width:100%;min-width:0}
+ #library .tools button{padding:8px;font-size:12px}
+ .route-meta{flex-wrap:wrap}
+ .hero-copy h2{font-size:clamp(21px,6.6vw,29px)}
+ .mode-grid .mode{padding:13px 12px}
+ .mode-grid .mode b{font-size:15px}
+ .mode-grid .mode .mode-desc{font-size:11.5px}
+ #record .section-head{margin:21px 0 12px}
+ .setting .actions{width:auto;margin-left:auto}
+ .setting-ico{width:35px;height:35px}
+ #settings .setting{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px 13px}
+ #settings .setting .actions{grid-column:2;justify-self:start;margin:0}
+ #settings .setting .setting-body p{margin:6px 0 0}
+ #settings .setting.desktop{display:none}
+}
+@media(max-width:360px){#library .tools.mobile-only{grid-template-columns:1fr auto}#export-many{grid-column:1/-1}.dial-label{font-size:13px}#record .dial{padding:0 12px}}
+#library .tools label{white-space:nowrap}
+#library .tools label input[type=date]{flex:1 1 0;min-width:0}
+.hero .hero-top{background-position:center,89% center}
+#record .mode-grid+ .muted{margin-top:15px;line-height:1.7}
+#photo-map-empty{background:linear-gradient(0deg,#fffefad9,#fffefa44),url(chart.svg) center/cover}
+#photo-map-empty b,#photo-map-empty span{background:#fffefaf5;box-shadow:0 0 15px #fffefa;border-radius:8px;padding:4px 10px}
+#photo-list,.track-picker,.table-wrap{border-color:var(--line-strong)}
+th{background:#edf3ef;color:#284c52}
+@media(min-width:721px){
+ .brand-text small{font-size:9px;letter-spacing:.65px;white-space:nowrap}
+ #photos .page-head,#library .page-head{background-position:center,center 28%}
+ .photo-grid .muted,.photo-grid small,.photo-grid .tiny{font-size:13px}
+ .photo-grid .field-group>label{font-size:14px}
+}
+@media(max-width:720px){
+ #library .page-head{background-position:center,92% center}
+ #library .tools.mobile-only label{width:100%}
+ .hero .hero-plate{right:2%;height:69%}
+ #record .mode-grid+.muted{font-size:12px;padding:0 3px}
+}
