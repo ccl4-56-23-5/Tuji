@@ -21,7 +21,7 @@ from core import (  # noqa: E402
     default_install_dir, detect_install, install, legacy_data_root,
 )
 
-VERSION = "1.5.5+17"
+VERSION = "1.5.6+18"
 
 
 def payload_path() -> Path:

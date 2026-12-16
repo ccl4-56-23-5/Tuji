@@ -11,8 +11,8 @@ android {
         applicationId = "app.nefgpstrack"
         minSdk = 26
         targetSdk = 35
-        versionCode = 17
-        versionName = "1.5.5+17"
+        versionCode = 18
+        versionName = "1.5.6+18"
     }
 
     buildTypes {

@@ -374,7 +374,7 @@ if __name__=='__main__':
     api=Api(library, Prefs(Path(argv_rest[1]).parent/'ui-check-prefs.json') if ui_check else None)
     root=Path(getattr(sys,'_MEIPASS',Path(__file__).parent));ui=root/'ui'/'index.html'
     if not ui.exists():ui=Path(__file__).parent.parent/'shared'/'ui'/'index.html'
-    window=webview.create_window('途记 1.5.5+17 · NEF GPS Studio',str(ui),js_api=Bridge(api),width=1180,height=860,min_size=(850,680),background_color='#f3f8ff');api.window=window
+    window=webview.create_window('途记 1.5.6+18 · NEF GPS Studio',str(ui),js_api=Bridge(api),width=1180,height=860,min_size=(850,680),background_color='#f3f8ff');api.window=window
     def closing():
         if api.job['busy']:api.stop.set();api.job['status']='已请求停止，请等当前照片完成后再关闭。';return False
     window.events.closing+=closing

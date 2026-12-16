@@ -1,4 +1,4 @@
-/* 途记 1.5.5+17 双端界面脚本
+/* 途记 1.5.6+18 双端界面脚本
    桥接契约：Android 走 window.Native + window.nativeReply，桌面走 pywebview.api.request，QA 走 window.demoApi。
    本文件与 index.html、style.css 一起由构建脚本同步到 Android assets 并嵌入 Windows EXE。 */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];

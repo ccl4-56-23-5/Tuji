@@ -3,7 +3,7 @@
 const {chromium}=require('playwright');
 const fs=require('fs'),path=require('path'),assert=require('assert/strict');
 const root=path.resolve(__dirname,'..');
-const out=process.env.TUJI_UI_QA_OUTPUT||path.resolve(root,'../../..','.cache/tuji-1.5.5+17/ui');
+const out=process.env.TUJI_UI_QA_OUTPUT||path.resolve(root,'../../..','.cache/tuji-1.5.6+18/ui');
 const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'fixture.json'),'utf8'));
 fs.mkdirSync(out,{recursive:true});
 const checks=[],errors=[];
@@ -30,16 +30,24 @@ const check=(value,label)=>{assert.ok(value,label);checks.push(label);};
   const settled=async(name)=>{await p.waitForFunction(name=>document.querySelector('#'+name)?.getAttribute('aria-hidden')==='false'&&document.querySelectorAll('.page:not([hidden])').length===1&&[...document.querySelectorAll('.page')].every(e=>!e.getAnimations().length),name);};
   const go=async name=>{await p.evaluate(n=>switchPage(n),name);await settled(name);};
   const pose=el=>{const c=getComputedStyle(el),m=new DOMMatrixReadOnly(c.transform);return {opacity:+c.opacity,x:m.m41,y:m.m42};};
+  // The approved transparent artwork has at least 5% clear space above and below.
+  const artworkFits=async selector=>p.locator(selector).evaluate(async img=>{
+   await img.decode();
+   const a=img.getBoundingClientRect(),b=img.closest('.hero-top,.page-head').getBoundingClientRect();
+   const inset=a.height*.05;
+   return a.width>0&&a.left>=b.left&&a.right<=b.right&&a.top+inset>=b.top&&a.bottom-inset<=b.bottom;
+  });
   await settled('record');
   await p.waitForTimeout(420);await p.screenshot({path:path.join(out,'record-mobile.png')});
   await p.locator('#show-clock').click();await p.waitForTimeout(360);
   const clock=await p.locator('#clock-time').textContent();await p.waitForTimeout(250);
   check(clock!==await p.locator('#clock-time').textContent(),'Phone clock is live on record page');
   await p.locator('#hide-clock').click();await p.waitForTimeout(350);
-  for(const width of [320,360,390,412,720,1024]){
+  for(const width of [320,360,390,412,480,600,720,1024]){
    await p.setViewportSize({width,height:844});
    for(const name of ['library','settings','record']){
     await go(name);
+    if(name!=='settings')check(await artworkFits(name==='record'?'.hero-sticker':'.note-sticker'),`${name} artwork visible at ${width}px`);
     check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${name} fits ${width}px`);
    }
   }
@@ -135,6 +143,7 @@ const check=(value,label)=>{assert.ok(value,label);checks.push(label);};
   await p.setViewportSize({width:1280,height:900});await p.evaluate(()=>switchPage('photos'));await p.waitForTimeout(750);
   check(await p.locator('#photos').isVisible(),'Desktop photo page remains available');
   check(await p.evaluate(()=>getComputedStyle(document.querySelector('.page-stage')).position==='static'),'Desktop retains the original document layout');
+  check(await artworkFits('.photo-sticker'),'Photo header artwork fits');
   await p.screenshot({path:path.join(out,'windows-photos-1280.png'),fullPage:true});
   await p.locator('#align-photo').click();
   await p.locator('#phone-time').fill('2026-12-02T00:00:03');

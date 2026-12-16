@@ -1,7 +1,7 @@
 param(
     [Parameter(Mandatory=$true)][string]$Python,
-    [string]$BuildRoot = (Join-Path $PSScriptRoot '..\..\..\..\.cache\tuji-1.5.5+17\windows'),
-    [string]$OutputDirectory = (Join-Path $PSScriptRoot '..\..\..\..\output\途记\1.5.5+17')
+    [string]$BuildRoot = (Join-Path $PSScriptRoot '..\..\..\..\.cache\tuji-1.5.6+18\windows'),
+    [string]$OutputDirectory = (Join-Path $PSScriptRoot '..\..\..\..\output\途记\1.5.6+18')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -44,7 +44,7 @@ $dist = Join-Path $runRoot 'dist'
 $work = Join-Path $runRoot 'work'
 $spec = Join-Path $runRoot 'spec'
 New-Item -ItemType Directory -Force -Path $dist,$work,$spec | Out-Null
-$name = 'NefGpsTrack-Windows-1.5.5+17'
+$name = 'NefGpsTrack-Windows-1.5.6+18'
 # 主程序里带了卸载分支，需要 installer/core.py；打包时一并放进去。
 $installerCore = Join-Path $source '..\installer\core.py'
 if (-not (Test-Path -LiteralPath $installerCore)) { throw 'installer/core.py is missing' }
@@ -71,7 +71,7 @@ $setupDist = Join-Path $runRoot 'setup-dist'
 $setupWork = Join-Path $runRoot 'setup-work'
 $setupSpec = Join-Path $runRoot 'setup-spec'
 New-Item -ItemType Directory -Force -Path $setupDist,$setupWork,$setupSpec | Out-Null
-$setupName = 'NefGpsTrack-Setup-1.5.5+17'
+$setupName = 'NefGpsTrack-Setup-1.5.6+18'
 & $venvPython -m PyInstaller --noconfirm --onefile --windowed --noupx `
     --icon "$(Join-Path $source '..\shared\app.ico')" `
     --collect-all webview --hidden-import pythonnet --hidden-import clr_loader `

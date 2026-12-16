@@ -6,9 +6,9 @@
 
 用 Android 记录旅程，用 Windows 为照片补上拍摄位置。
 
-**Android + Windows · 本机保存 · 多格式照片 GPS · 当前预发行版本 1.5.5+17**
+**Android + Windows · 本机保存 · 多格式照片 GPS · 当前预发行版本 1.5.6+18**
 
-[下载安装包](https://github.com/ccl4-56-23-5/Tuji/releases/tag/v1.5.5%2B17) · [轨迹怎样计算](#轨迹怎样计算) · [算法详解与公式](docs/TRAJECTORY.md) · [构建源码](BUILD.md)
+[下载安装包](https://github.com/ccl4-56-23-5/Tuji/releases/tag/v1.5.6%2B18) · [轨迹怎样计算](#轨迹怎样计算) · [算法详解与公式](docs/TRAJECTORY.md) · [构建源码](BUILD.md)
 
 </div>
 
@@ -38,9 +38,11 @@ flowchart LR
     E --> F[写入照片 GPS 并读回核对]
 ```
 
-## 1.5.5+17 更新
+## 1.5.6+18 更新
 
-双端共用无颗粒矢量海景、蓝白配色和重绘的小八相机插画，记录首页、轨迹卡片、照片补录及设置共用新配色。插画用于本版界面展示，角色权利归原权利人。
+手机和电脑共用正面抱相机的小八插画。记录页及路径库限制宽屏插画尺寸，避免脚部裁切。
+
+双端更新正面手持相机的小八插画，调整记录页留白和横屏下的插画尺寸，沿用原有蓝白海景。插画用于本版界面展示，角色权利归原权利人。
 
 手机端将已保存的长轨迹分块缓存，保留原始观测和历史修正结果。路径库支持日期筛选、多选并导出包含多个CLP的ZIP。记录页的「时间对齐」可以显示手机时钟。用相机拍下它，再到电脑「照片补录」选择时钟照片，按画面输入手机日期、时间和时区。匹配时会把校正秒数加到相机拍摄时间上，保留原始拍摄时间。不同相机或改过时钟的照片请分批处理。
 
@@ -164,7 +166,7 @@ $$
 
 ### 边界与多轨迹如何处理
 
-| 情况 | 当前 1.5.5+17 的行为 |
+| 情况 | 当前 1.5.6+18 的行为 |
 | --- | --- |
 | 相同时间有多个定位 | 照片匹配索引保留水平精度 `hacc` 较小的合格点 |
 | 定位精度低或缺失 | 匹配索引仅使用 `hacc` 非空且不大于 100 米的节点 |
@@ -181,15 +183,15 @@ $$
 
 ## 下载与安装
 
-当前预发行版本 **1.5.5+17**。Android 包名 `app.nefgpstrack`，版本码 **17**，工程最低版本 **Android 8.0（API 26）**。电脑端为 Windows 桌面程序，使用 WebView2 界面。
+当前预发行版本 **1.5.6+18**。Android 包名 `app.nefgpstrack`，版本码 **18**，工程最低版本 **Android 8.0（API 26）**。电脑端为 Windows 桌面程序，使用 WebView2 界面。
 
 | 下载 | 用途 |
 | --- | --- |
-| [Android APK](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.5%2B17/NefGpsTrack-Android-1.5.5%2B17.apk) | 手机记录与导出轨迹 |
-| **[Windows 安装器，推荐](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.5%2B17/NefGpsTrack-Setup-1.5.5%2B17.exe)** | 首次选择安装位置，已有安装按原位置升级 |
-| [Windows 便携主程序](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.5%2B17/NefGpsTrack-Windows-1.5.5%2B17.exe) | 直接运行主程序或便携部署 |
-| [发布源码 ZIP](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.5%2B17/Tuji-Source-1.5.5%2B17.zip) | 与 `v1.5.5+17` 标签对应的发布时源码快照 |
-| [SHA256SUMS.txt](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.5%2B17/SHA256SUMS.txt) | 校验上述下载文件 |
+| [Android APK](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.6%2B18/NefGpsTrack-Android-1.5.6%2B18.apk) | 手机记录与导出轨迹 |
+| **[Windows 安装器，推荐](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.6%2B18/NefGpsTrack-Setup-1.5.6%2B18.exe)** | 首次选择安装位置，已有安装按原位置升级 |
+| [Windows 便携主程序](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.6%2B18/NefGpsTrack-Windows-1.5.6%2B18.exe) | 直接运行主程序或便携部署 |
+| [发布源码 ZIP](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.6%2B18/Tuji-Source-1.5.6%2B18.zip) | 与 `v1.5.6+18` 标签对应的发布时源码快照 |
+| [SHA256SUMS.txt](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.6%2B18/SHA256SUMS.txt) | 校验上述下载文件 |
 
 最新图文文档随 `main` 更新；要同时获取当前文档与源码，可使用 **Code → Download ZIP** 或克隆仓库。
 
@@ -244,7 +246,7 @@ Windows 数据随安装目录保存：
     程序数据/        settings.json、安装信息、日志等
 ```
 
-安装器检测到有效安装后按原位置升级，保留 `data/`。旧版用户目录的数据可迁移，旧目录保留；卸载提供是否保留数据的选择。完整安装、升级、迁移和卸载的人工验收状态见 [设备验收清单](sources/NefGpsTrack/1.5.5+17/qa/device_acceptance.md)。
+安装器检测到有效安装后按原位置升级，保留 `data/`。旧版用户目录的数据可迁移，旧目录保留；卸载提供是否保留数据的选择。完整安装、升级、迁移和卸载的人工验收状态见 [设备验收清单](sources/NefGpsTrack/1.5.6+18/qa/device_acceptance.md)。
 
 轨迹库与照片处理在本机进行，地图底图使用 OpenStreetMap 在线瓦片。CLP使用运行时输入的口令。公开仓库不包含原始轨迹文件、用户照片或发行签名材料。
 
@@ -280,10 +282,10 @@ Windows 数据随安装目录保存：
 
 ## 源码与验证
 
-源码目录沿用工程名 [NefGpsTrack](sources/NefGpsTrack/1.5.5+17/)。手机定位记录在 [android](sources/NefGpsTrack/1.5.5+17/android/)，电脑端在 [windows](sources/NefGpsTrack/1.5.5+17/windows/)，共享实现和测试分别在 [shared](sources/NefGpsTrack/1.5.5+17/shared/) 与 [qa](sources/NefGpsTrack/1.5.5+17/qa/)。
+源码目录沿用工程名 [NefGpsTrack](sources/NefGpsTrack/1.5.6+18/)。手机定位记录在 [android](sources/NefGpsTrack/1.5.6+18/android/)，电脑端在 [windows](sources/NefGpsTrack/1.5.6+18/windows/)，共享实现和测试分别在 [shared](sources/NefGpsTrack/1.5.6+18/shared/) 与 [qa](sources/NefGpsTrack/1.5.6+18/qa/)。
 
 ```text
-sources/NefGpsTrack/1.5.5+17/
+sources/NefGpsTrack/1.5.6+18/
   android/      定位服务、轨迹数据库、Android 应用和 Gradle Wrapper
   windows/      曲线、时间匹配、照片 GPS 写入与 ExifTool 分发包
   installer/    Windows 安装器
@@ -295,6 +297,6 @@ docs/           算法详解、演示曲线与界面截图
 build-android.ps1
 ```
 
-[构建说明](BUILD.md) · [轨迹算法详解](docs/TRAJECTORY.md) · [版本说明](sources/NefGpsTrack/1.5.5+17/README.md) · [CLP 格式](sources/NefGpsTrack/1.5.5+17/CLP_FORMAT.md) · [完整维护文档](sources/NefGpsTrack/1.5.5+17/维护文档.md) · [公开源码说明](PUBLICATION.md)
+[构建说明](BUILD.md) · [轨迹算法详解](docs/TRAJECTORY.md) · [版本说明](sources/NefGpsTrack/1.5.6+18/README.md) · [CLP 格式](sources/NefGpsTrack/1.5.6+18/CLP_FORMAT.md) · [完整维护文档](sources/NefGpsTrack/1.5.6+18/维护文档.md) · [公开源码说明](PUBLICATION.md)
 
 新版构建与验证范围见[构建指南](BUILD.md)和[测试说明](VALIDATION.md)。
