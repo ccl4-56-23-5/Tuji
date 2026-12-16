@@ -6,9 +6,9 @@
 
 用 Android 记录旅程，用 Windows 为照片补上拍摄位置。
 
-**Android + Windows · 本机保存 · 多格式照片 GPS · 当前版本 1.5.2**
+**Android + Windows · 本机保存 · 多格式照片 GPS · 当前预发行版本 1.5.4+16**
 
-[下载安装包](https://github.com/ccl4-56-23-5/Tuji/releases/tag/v1.5.2) · [轨迹怎样计算](#轨迹怎样计算) · [算法详解与公式](docs/TRAJECTORY.md) · [构建源码](BUILD.md)
+[下载安装包](https://github.com/ccl4-56-23-5/Tuji/releases/tag/v1.5.4%2B16) · [轨迹怎样计算](#轨迹怎样计算) · [算法详解与公式](docs/TRAJECTORY.md) · [构建源码](BUILD.md)
 
 </div>
 
@@ -38,7 +38,21 @@ flowchart LR
     E --> F[写入照片 GPS 并读回核对]
 ```
 
-## 1.5.2 更新
+## 1.5.4+16 更新
+
+手机端将已保存的长轨迹分块缓存，保留原始观测和历史修正结果。路径库支持日期筛选、多选并导出包含多个CLP的ZIP。记录页的「时间对齐」可以显示手机时钟。用相机拍下它，再到电脑「照片补录」选择时钟照片，按画面输入手机日期、时间和时区。匹配时会把校正秒数加到相机拍摄时间上，保留原始拍摄时间。不同相机或改过时钟的照片请分批处理。
+
+两端均在运行时输入CLP口令。Windows路径库中添加手机使用的口令，历史文件还需添加对应的旧口令。新导入的路径用最新口令保存，原有文件不自动换密。Windows通过当前用户DPAPI保存口令和摘要，Android通过Keystore保护导出口令。请自行保存口令，换机或清除口令后需重新输入。
+
+默认仅在相邻节点间估算，不外推。常规上限120秒，当断点两侧有足够的GPS速度、精度和运动方向证据时，智能模式最多延长至300秒。跨独立轨迹空档需明确允许。估算不会写进原始观测表，超过120秒的海拔缺口保持未知。电脑可筛选复核、勾选照片并地图选点，手动位置不附带海拔。指定备份目录后可以在当前会话撤销最近一批有备份的原片写入。撤销前会校验备份和照片。
+
+## 新版水平轨迹算法
+
+robust-stop-v3沿用鲁棒加权拟合、加速度约束和静止约束。相邻观测间隔超过120秒时分段拟合。短时间内偏离又返回的1至5个点，只有在前后可信、进出速度异常、绕过可疑段后运动合理且偏差方向一致时才修复。转弯两侧均有方向支持时，放宽拐点的加速度约束。电脑保留已标记的v1和v2水平结果，不重算保存的历史路径。
+
+pchip-4d-v4在长断点处分开计算两侧斜率。对于运动一致的缺口，按时间比例在两侧定位间估算位置。缺口判断使用局部采样周期、前后速度向量、实测速度和水平精度。没有前后证据时不延长上限。弯路、隧道、折返及长时间同向漂移仍可能误判。
+
+## 历史更新
 
 手机端换算平均海平面高度并保留海拔来源。Windows 修复照片恰好命中缺海拔节点时的补缺，只在已知海拔节点间隔不超过 120 秒时估算并标明来源。手机端补齐页面、回看、弹窗与诊断区的连续过渡。
 
@@ -148,7 +162,7 @@ $$
 
 ### 边界与多轨迹如何处理
 
-| 情况 | 当前 1.5.2 的行为 |
+| 情况 | 当前 1.5.4+16 的行为 |
 | --- | --- |
 | 相同时间有多个定位 | 照片匹配索引保留水平精度 `hacc` 较小的合格点 |
 | 定位精度低或缺失 | 匹配索引仅使用 `hacc` 非空且不大于 100 米的节点 |
@@ -165,15 +179,15 @@ $$
 
 ## 下载与安装
 
-当前版本 **1.5.2**。Android 包名 `app.nefgpstrack`，版本码 **14**，工程最低版本 **Android 8.0（API 26）**。电脑端为 Windows 桌面程序，使用 WebView2 界面。
+当前预发行版本 **1.5.4+16**。Android 包名 `app.nefgpstrack`，版本码 **16**，工程最低版本 **Android 8.0（API 26）**。电脑端为 Windows 桌面程序，使用 WebView2 界面。
 
 | 下载 | 用途 |
 | --- | --- |
-| [Android APK](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.2/NefGpsTrack-Android-1.5.2.apk) | 手机记录与导出轨迹 |
-| **[Windows 安装器，推荐](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.2/NefGpsTrack-Setup-1.5.2.exe)** | 首次选择安装位置，已有安装按原位置升级 |
-| [Windows 便携主程序](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.2/NefGpsTrack-Windows-1.5.2.exe) | 直接运行主程序或便携部署 |
-| [发布源码 ZIP](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.2/Tuji-Source-1.5.2.zip) | 与 `v1.5.2` 标签对应的发布时源码快照 |
-| [SHA256SUMS.txt](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.2/SHA256SUMS.txt) | 校验上述下载文件 |
+| [Android APK](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.4%2B16/NefGpsTrack-Android-1.5.4%2B16.apk) | 手机记录与导出轨迹 |
+| **[Windows 安装器，推荐](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.4%2B16/NefGpsTrack-Setup-1.5.4%2B16.exe)** | 首次选择安装位置，已有安装按原位置升级 |
+| [Windows 便携主程序](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.4%2B16/NefGpsTrack-Windows-1.5.4%2B16.exe) | 直接运行主程序或便携部署 |
+| [发布源码 ZIP](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.4%2B16/Tuji-Source-1.5.4%2B16.zip) | 与 `v1.5.4+16` 标签对应的发布时源码快照 |
+| [SHA256SUMS.txt](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.4%2B16/SHA256SUMS.txt) | 校验上述下载文件 |
 
 最新图文文档随 `main` 更新；要同时获取当前文档与源码，可使用 **Code → Download ZIP** 或克隆仓库。
 
@@ -228,9 +242,9 @@ Windows 数据随安装目录保存：
     程序数据/        settings.json、安装信息、日志等
 ```
 
-安装器检测到有效安装后按原位置升级，保留 `data/`。旧版用户目录的数据可迁移，旧目录保留；卸载提供是否保留数据的选择。完整安装、升级、迁移和卸载的人工验收状态见 [设备验收清单](sources/NefGpsTrack/1.5.2/qa/device_acceptance.md)。
+安装器检测到有效安装后按原位置升级，保留 `data/`。旧版用户目录的数据可迁移，旧目录保留；卸载提供是否保留数据的选择。完整安装、升级、迁移和卸载的人工验收状态见 [设备验收清单](sources/NefGpsTrack/1.5.4+16/qa/device_acceptance.md)。
 
-轨迹库与照片处理在本机进行，地图底图使用 OpenStreetMap 在线瓦片。CLP 使用固定互通口令，**不提供用户独立口令的保密隔离**。公开仓库不包含原始轨迹文件、用户照片或发行签名材料。
+轨迹库与照片处理在本机进行，地图底图使用 OpenStreetMap 在线瓦片。CLP使用运行时输入的口令。公开仓库不包含原始轨迹文件、用户照片或发行签名材料。
 
 ## 常见问题
 
@@ -264,10 +278,10 @@ Windows 数据随安装目录保存：
 
 ## 源码与验证
 
-源码目录沿用工程名 [NefGpsTrack](sources/NefGpsTrack/1.5.2/)。手机定位记录在 [android](sources/NefGpsTrack/1.5.2/android/)，电脑端在 [windows](sources/NefGpsTrack/1.5.2/windows/)，共享实现和测试分别在 [shared](sources/NefGpsTrack/1.5.2/shared/) 与 [qa](sources/NefGpsTrack/1.5.2/qa/)。
+源码目录沿用工程名 [NefGpsTrack](sources/NefGpsTrack/1.5.4+16/)。手机定位记录在 [android](sources/NefGpsTrack/1.5.4+16/android/)，电脑端在 [windows](sources/NefGpsTrack/1.5.4+16/windows/)，共享实现和测试分别在 [shared](sources/NefGpsTrack/1.5.4+16/shared/) 与 [qa](sources/NefGpsTrack/1.5.4+16/qa/)。
 
 ```text
-sources/NefGpsTrack/1.5.2/
+sources/NefGpsTrack/1.5.4+16/
   android/      定位服务、轨迹数据库、Android 应用和 Gradle Wrapper
   windows/      曲线、时间匹配、照片 GPS 写入与 ExifTool 分发包
   installer/    Windows 安装器
@@ -279,6 +293,6 @@ docs/           算法详解、演示曲线与界面截图
 build-android.ps1
 ```
 
-[构建说明](BUILD.md) · [轨迹算法详解](docs/TRAJECTORY.md) · [版本说明](sources/NefGpsTrack/1.5.2/README.md) · [CLP 格式](sources/NefGpsTrack/1.5.2/CLP_FORMAT.md) · [完整维护文档](sources/NefGpsTrack/1.5.2/维护文档.md) · [公开源码说明](PUBLICATION.md)
+[构建说明](BUILD.md) · [轨迹算法详解](docs/TRAJECTORY.md) · [版本说明](sources/NefGpsTrack/1.5.4+16/README.md) · [CLP 格式](sources/NefGpsTrack/1.5.4+16/CLP_FORMAT.md) · [完整维护文档](sources/NefGpsTrack/1.5.4+16/维护文档.md) · [公开源码说明](PUBLICATION.md)
 
-1.5.2 更新了双端海拔处理与手机页面过渡。公开源码将原固定互通口令改为本地配置读取，构建前须配置双端相同口令，详见 [BUILD.md](BUILD.md)；未重新构建现有安装包。核心回归、安装器、多格式、协议向量及模拟桥接界面的检查范围，见 [VALIDATION.md](VALIDATION.md)。
+新版构建与验证范围见[构建指南](BUILD.md)和[测试说明](VALIDATION.md)。

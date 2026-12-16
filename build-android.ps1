@@ -1,6 +1,6 @@
-﻿param([switch]$SkipTests)
+param([switch]$SkipTests)
 $ErrorActionPreference = 'Stop'
-$source = Join-Path $PSScriptRoot 'sources\NefGpsTrack\1.5.2'
+$source = Join-Path $PSScriptRoot 'sources\NefGpsTrack\1.5.4+16'
 $android = Join-Path $source 'android'
 $assets = Join-Path $android 'app\src\main\assets\ui'
 New-Item -ItemType Directory -Path $assets -Force | Out-Null
