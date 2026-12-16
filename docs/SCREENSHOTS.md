@@ -1,6 +1,10 @@
 # 图片来源与公开范围
 
-## 界面截图
+## 1.5.6+18界面截图
+
+record-mobile.png、library-mobile.png和windows-photos-1280.png来自qa/ui-transitions-152.cjs，使用Edge和Playwright渲染，手机视口390×844，电脑视口1280×900并保存整页。轨迹为合成数据，桥接接口由脚本模拟，未使用真实照片或位置。
+
+## 1.5.1历史界面截图
 
 2026-10-21 从未修改的 1.5.1 HTML、CSS 与 JavaScript 渲染，使用 Microsoft Edge 和 Playwright。手机视口为 390 × 844；电脑视口为 1440 × 1400。轨迹、照片名和桥接结果全部使用公开 QA 的合成数据；在线地图瓦片请求关闭。
 
