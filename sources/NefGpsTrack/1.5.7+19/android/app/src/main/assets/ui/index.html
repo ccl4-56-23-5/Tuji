@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; connect-src 'self';">
+<meta name="color-scheme" content="light">
+<title>途记 · 照片 GPS</title>
+<link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+
+  <aside>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M5 21.5c4.6 0 5.8-6.4 10.4-6.4S21.2 19 27 13.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="7" cy="21.3" r="2.6" fill="currentColor"/><circle cx="25.4" cy="12.8" r="4.2" stroke="currentColor" stroke-width="2.2"/></svg>
+      </span>
+      <span class="brand-text">途记<small>PHOTO JOURNAL</small></span>
+    </div>
+    <nav id="nav">
+      <i class="nav-pill" aria-hidden="true"></i>
+      <button data-page="record" class="active">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/></svg></span>记录
+      </button>
+      <button data-page="library">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 8.4c0-2 3.6-3.6 8-3.6s8 1.6 8 3.6-3.6 3.6-8 3.6-8-1.6-8-3.6Z" stroke="currentColor" stroke-width="1.9"/><path d="M4 12.6c0 2 3.6 3.6 8 3.6s8-1.6 8-3.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M4 16.8c0 2 3.6 3.6 8 3.6s8-1.6 8-3.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>路径库
+      </button>
+      <button data-page="photos" class="desktop">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.2" y="5.4" width="17.6" height="13.2" rx="3.4" stroke="currentColor" stroke-width="1.9"/><circle cx="9" cy="10.4" r="1.5" fill="currentColor"/><path d="M4.6 16.6l4.3-3.6 3.4 2.6 3-2.1 4.1 3.1" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span>照片补录
+      </button>
+      <button data-page="settings">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 7.6h14M5 12h14M5 16.4h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="9.4" cy="7.6" r="2.1" fill="#fff" stroke="currentColor" stroke-width="1.8"/><circle cx="14.6" cy="12" r="2.1" fill="#fff" stroke="currentColor" stroke-width="1.8"/><circle cx="10.6" cy="16.4" r="2.1" fill="#fff" stroke="currentColor" stroke-width="1.8"/></svg></span>设置
+      </button>
+    </nav>
+    <div class="aside-foot">
+      <p>途记 · 摄影行记</p>
+      <small>1.5.7+19 · 本机保存</small>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div class="head-copy">
+        <div class="eyebrow">途记 / JOURNEY JOURNAL</div>
+        <h1 id="heading">记录沿途</h1>
+      </div>
+      <span class="local-badge"><i aria-hidden="true"></i>本机保存</span>
+    </header>
+
+    <div class="page-stage">
+    <!-- ===== 记录 ===== -->
+    <section id="record" class="page">
+      <div class="hero">
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 420 320" preserveAspectRatio="xMidYMid slice" fill="none">
+            <g class="contours" stroke="currentColor" stroke-width="1">
+              <path d="M-30 96C20 20 150 -10 246 34s96 132 214 118"/>
+              <path d="M-30 128C14 56 140 24 232 66s100 126 218 112"/>
+              <path d="M-30 160C8 92 130 58 218 98s104 120 222 106"/>
+              <path d="M-30 192C2 128 120 92 204 130s108 114 226 100"/>
+              <path d="M-30 224C-4 164 110 126 190 162s112 108 230 94"/>
+              <path d="M-30 256C-10 200 100 160 176 194s116 102 234 88"/>
+            </g>
+            <path class="journey-line" d="M46 262C104 246 62 186 148 168S286 132 262 76s66-30 92-46" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="46" cy="262" r="7" fill="#fff" stroke="currentColor" stroke-width="3"/>
+            <circle class="route-beacon" cx="354" cy="30" r="14" stroke="currentColor" stroke-width="2"/>
+            <circle cx="354" cy="30" r="5" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <div class="hero-top">
+          <div class="hero-copy">
+            <h2>今天，去哪里？</h2>
+            <time class="hero-date" id="today"></time>
+          </div>
+          <div class="sticker-plate hero-plate">
+            <img class="sticker hero-sticker" src="hachi-camera-sticker.png" alt="抱着相机的小八">
+          </div>
+        </div>
+
+        <div class="dial-wrap">
+          <button class="dial" id="record-action" aria-label="开始记录">
+            <span class="dial-pulse" aria-hidden="true"></span>
+            <span class="dial-pulse d2" aria-hidden="true"></span>
+            <span class="dial-ring" aria-hidden="true"></span>
+            <span class="dial-face">
+              <span class="dial-time" id="elapsed">00:00</span>
+              <span class="dial-label" id="record-action-label">开始记录</span>
+            </span>
+          </button>
+          <div class="record-state"><i aria-hidden="true"></i><span id="record-status">准备就绪</span></div>
+          <div class="record-metrics">
+            <div><strong id="point-count">0</strong><span>本次定位点</span></div>
+            <div><strong id="last-time">—</strong><span>最近定位</span></div>
+          </div>
+        </div>
+
+        <div class="quick"><button id="single-action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>单点记录</button>
+        <button id="show-clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>时间对齐</button></div>
+      </div>
+
+      <button id="camera-open" class="mobile-only" aria-haspopup="dialog" aria-controls="camera" hidden>
+        <span class="camera-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 10h7l2-3h6l2 3h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V12a2 2 0 0 1 1-2Z"/>
+            <path d="M6 7h2m16 0h2M3 15h5m16 0h5"/><circle cx="16" cy="17.5" r="6"/><circle cx="16" cy="17.5" r="3" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        <span><b>尼康Z fc</b><small id="camera-summary"></small></span>
+        <span class="camera-link"><span id="camera-link-text">连接相机</span>
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+        </span>
+      </button>
+
+      <div class="section-head">
+        <h3>记录节奏</h3>
+        <span id="cadence-hint">随时调整</span>
+      </div>
+      <div id="camera-cadence" hidden>
+        <b>连续记录时，约每2秒请求一次GPS定位</b>
+        <p class="muted" id="camera-restore"></p>
+      </div>
+      <div class="mode-grid">
+        <button class="mode" data-mode="0">
+          <span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2.5 5.5 13.6h5.2L10 21.5l7.6-11.2h-5.3L13 2.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+          <b>均衡省电</b>
+          <span class="mode-desc">移动约30秒 · 静止约60秒</span>
+        </button>
+        <button class="mode" data-mode="1">
+          <span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7.4h3.3l1.5-2.2h6.4l1.5 2.2H20v11.2H4V7.4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12.9" r="3.4" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <b>拍摄优先</b>
+          <span class="mode-desc">约10秒记录 · 更细致的轨迹</span>
+        </button>
+      </div>
+
+      <p class="muted">锁屏记录前，请在设置中开启后台自启动与无限制电池策略。</p>
+    </section>
+
+    <!-- ===== 路径库 ===== -->
+    <section id="library" class="page" hidden>
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">ROUTE LIBRARY</span>
+          <h2>旅程手账</h2>
+          <p class="muted" id="route-count">你的旅程将出现在这里</p>
+        </div>
+        <div class="sticker-plate xs"><img class="sticker note-sticker" src="hachi-camera-sticker.png" alt="小八贴纸"></div>
+      </div>
+
+      <div class="tools desktop"><button id="import" class="primary desktop">
+          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16.5V4.8M7.4 9.4 12 4.8l4.6 4.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.6 15.4v2.4a1.8 1.8 0 0 0 1.8 1.8h11.2a1.8 1.8 0 0 0 1.8-1.8v-2.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          导入CLP
+        </button><button class="soft" id="vault-open">设置CLP口令</button><span id="vault-status"></span></div>
+      <div class="tools mobile-only"><label>日期<input type="date" id="trip-day"></label>
+        <button class="soft" id="pick-trips">全选当天</button><button class="soft" id="export-many">导出所选</button></div>
+      <div class="stat-strip">
+        <div><strong id="stat-routes">0</strong><span>段旅程</span></div>
+        <div><strong id="stat-points">0</strong><span>定位点</span></div>
+        <div><strong id="stat-latest">—</strong><span>最近记录</span></div>
+      </div>
+
+      
+
+      <div id="routes" class="route-grid"></div>
+
+      <div id="empty" class="empty">
+        <div class="sticker-plate lg"><img class="sticker empty-sticker" src="hachi-camera-sticker.png" alt="等待出发的小八贴纸"></div>
+        <h3>还没有路径</h3>
+        <p><span class="mobile-only">结束一次记录，路径就会保存在这里。</span><span class="desktop">设置口令后，拖入手机导出的CLP文件。</span></p>
+      </div>
+    </section>
+
+    <!-- ===== 照片补录（桌面端） ===== -->
+    <section id="photos" class="page" hidden>
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">PHOTO GEOTAGGING</span>
+          <h2>为照片标记位置</h2>
+          <p class="muted">按快门时间匹配轨迹，预览后写入GPS。</p>
+        </div>
+        <div class="sticker-plate sm"><img class="sticker photo-sticker" src="hachi-camera-sticker.png" alt="带着相机的小八贴纸"></div>
+      </div>
+
+      <ol class="steps" id="steps">
+        <li class="active"><b>01</b><span>选择轨迹</span></li>
+        <li><b>02</b><span>导入照片</span></li>
+        <li><b>03</b><span>预览并写入</span></li>
+      </ol>
+
+      <div class="photo-grid">
+        <div class="panel">
+          <div class="field-group">
+            <div class="field-head">
+              <label>使用轨迹<span class="hint" id="track-count">未选择</span></label>
+              <div class="mini-actions">
+                <button type="button" id="tracks-all" class="ghost">全选</button>
+                <button type="button" id="tracks-none" class="ghost">清空</button>
+              </div>
+            </div>
+            <div class="track-picker" id="track-picker"></div>
+            <p class="muted tiny">勾选多条时，为每张照片按时间证据强度自动择优：精确命中定位点 → 曲线插值（前后≤120秒）→ 长间隔估算 → 单点固定位置。</p>
+            <div class="field-head merge-head">
+              <label>曲线生成方式</label>
+              <div class="segmented" id="track-mode" role="radiogroup" aria-label="曲线生成方式">
+                <button type="button" class="seg" data-tracks="separate" role="radio" aria-checked="true">各自成曲线</button>
+                <button type="button" class="seg" data-tracks="merge" role="radio" aria-checked="false">合并为一条</button>
+              </div>
+            </div>
+            <p class="muted tiny" id="track-mode-note"></p>
+          </div>
+
+          <div class="field-group">
+            <div class="field-head">
+              <label>待处理照片<span class="hint" id="photo-count">尚未导入</span></label>
+              <div class="mini-actions">
+                <button type="button" id="photos-pick" class="ghost">选择照片</button>
+                <button type="button" id="photos-clear" class="ghost">清空</button>
+              </div>
+            </div>
+            <div class="photo-list" id="photo-list">把照片拖到窗口任意位置即可导入（NEF / DNG / JPG / PNG / HEIC）</div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="photos-path">或改用照片目录</label>
+              <input id="photos-path" readonly placeholder="选择整个照片文件夹">
+            </div>
+            <button data-pick="photos" class="soft">选择</button>
+          </div>
+          <p class="muted tiny" id="photo-source-note"></p>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="output-path" id="output-label">输出副本目录</label>
+              <input id="output-path" readonly placeholder="选择独立的输出文件夹">
+            </div>
+            <button data-pick="output" class="soft">选择</button>
+          </div>
+          <div class="two-col">
+            <div class="field-group">
+              <label for="offset">相机时区</label>
+              <input id="offset" value="+08:00">
+            </div>
+            <div class="field-group">
+              <label for="correction">相机时间校正（秒）</label>
+              <input id="correction" step="0.001" type="number" value="0">
+            </div>
+          </div>
+          <div class="tools">
+            <button class="soft" id="align-photo">时间对齐 · 选时钟照片</button>
+            <button class="soft" id="calibrate">从照片GPS估算时差</button>
+            <label>插值上限<select id="gap-policy"><option value="adaptive">智能补位 · 最长5分钟</option><option value="strict">严格 · 2分钟</option><option value="medium">10分钟</option><option value="all">不限 · 含长间隔估算</option></select></label>
+            <small>常规上限2分钟。智能模式仅在两侧速度、方向和精度支持时延长到5分钟。补位仅用于估算，不改原始记录。</small>
+            <label><input type="checkbox" id="bridge-gap">允许跨轨迹空档插值</label>
+          </div>
+          <label class="check switch-line"><input type="checkbox" id="overwrite"><span id="overwrite-label">覆盖照片副本中已有的GPS</span></label>
+          <p class="muted mode-hint" id="mode-hint"></p>
+          <div class="actions stacked">
+            <button id="preview" class="primary">预览匹配</button>
+            <button id="cancel-job" class="danger" hidden>停止处理</button>
+          </div>
+        </div>
+
+        <!-- 右列：处理进度 + 匹配位置纵向堆叠。包一层容器，进度框才会贴合自身内容，
+             不会被左侧长表单拉伸出一大块空白；匹配位置紧贴它下方，两者同宽同列。 -->
+        <div class="photo-side">
+        <div class="panel">
+          <div class="section-head compact">
+            <h3>处理进度</h3>
+            <span id="job-state-chip" class="state-chip">待开始</span>
+          </div>
+          <progress id="job-progress" value="0" max="100"></progress>
+          <p id="job-status" class="muted">先预览，确认匹配结果后再写入。</p>
+          <div class="tools"><label><input type="checkbox" id="review-only">仅看需复核或跳过项</label>
+          <button class="soft" id="manual">地图选点</button><span id="manual-help"></span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>照片</th><th>使用轨迹</th><th>匹配结果</th><th>坐标</th></tr></thead>
+              <tbody id="photo-rows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 匹配位置：右列第二个面板，与处理进度面板同宽同列；电脑端常显，手机端由 refresh() 整个隐藏。 -->
+        <div class="panel photo-map-panel" id="photo-map-panel" hidden>
+          <div class="section-head compact">
+            <h3>匹配位置</h3>
+            <span id="photo-map-summary" class="state-chip">0 张</span>
+          </div>
+          <div class="photo-map-wrap">
+            <div id="photo-map" class="photo-map"></div>
+            <!-- 没有预览结果时盖在地图上的占位提示；此时地图实例还没建，不会加载瓦片。 -->
+            <div class="photo-map-empty" id="photo-map-empty" hidden>
+              <b>预览匹配后，这里按编号显示每张照片的位置</b>
+              <span>图钉编号与上方表格的行号一致</span>
+            </div>
+          </div>
+          <!-- 「写入照片副本」从左侧表单移到这里：地图下方、撑满面板内容区。启用逻辑仍在 refresh()（预览就绪才可点）。 -->
+          <div class="actions stacked map-actions">
+            <button id="undo" class="soft" hidden>撤销最近一次有备份的原片写入</button>
+            <button id="write" class="primary" disabled>写入照片副本</button>
+          </div>
+          <p class="muted tiny">图钉编号与上方表格的行号一致；点表格行会定位到对应图钉，点图钉会高亮对应行。</p>
+        </div>
+        </div>
+      </div>
+
+      <div class="panel written-panel" id="written-panel" hidden>
+        <div class="section-head compact">
+          <h3>写入结果预览</h3>
+          <span id="written-summary" class="state-chip done">0 张</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>照片</th><th>使用轨迹</th><th>纬度</th><th>经度</th><th>海拔</th><th>拍摄时间(UTC)</th><th>匹配方式</th></tr></thead>
+            <tbody id="written-rows"></tbody>
+          </table>
+        </div>
+        <p class="muted">以上是实际写入照片并读回验证过的坐标；海拔未知时留空，不填 0。</p>
+      </div>
+    </section>
+
+    <!-- ===== 设置：手机端=记录与系统，电脑端=写入偏好 ===== -->
+    <section id="settings" class="page" hidden>
+      <div class="page-head">
+        <div>
+          <span class="eyebrow mobile-only">让记录安心留在后台</span>
+          <span class="eyebrow desktop">照片写入偏好</span>
+          <h2 class="mobile-only">记录与系统</h2>
+          <h2 class="desktop">写入与设置</h2>
+          <p class="muted mobile-only">设置后台记录权限和CLP导出口令。</p>
+          <p class="muted desktop">决定 GPS 写到哪里，以及每次补录时的默认参数。</p>
+        </div>
+      </div>
+      <div class="stack">
+
+        <!-- 电脑端：写入方式 -->
+        <div class="panel setting desktop">
+          <div class="setting-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6v10.2M7.8 9.6 12 13.8l4.2-4.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.6 16.2v2.2a1.8 1.8 0 0 0 1.8 1.8h11.2a1.8 1.8 0 0 0 1.8-1.8v-2.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          </div>
+          <div class="setting-body">
+            <h3>写入方式</h3>
+            <p>决定 GPS 写进哪个文件。默认新建副本，原始照片不会被改动。</p>
+            <div class="segmented" id="write-mode" role="radiogroup" aria-label="写入方式">
+              <button type="button" class="seg" data-mode="copy" role="radio" aria-checked="true">新建副本</button>
+              <button type="button" class="seg" data-mode="inplace" role="radio" aria-checked="false">覆盖原始文件</button>
+            </div>
+            <p class="island-note" id="write-mode-note"></p>
+          </div>
+        </div>
+
+        <!-- 电脑端：默认相机参数 -->
+        <div class="panel setting desktop">
+          <div class="setting-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.6V12l3 1.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="setting-body">
+            <h3>默认相机时区</h3>
+            <p>照片缺少时区标签时使用。留空则按 +08:00 处理，补录时仍可在表单里临时改。</p>
+            <div class="field-row">
+              <div class="field-group"><input id="default-offset" placeholder="+08:00"></div>
+              <button id="default-offset-save" class="soft">保存</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel setting mobile-only">
+          <div class="setting-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="setting-body">
+            <h3>CLP导出口令</h3>
+            <p>用于加密导出的轨迹文件，应与电脑端的口令一致。</p>
+          </div>
+          <div class="actions"><button type="button" id="clp-password" class="soft">管理CLP口令</button></div>
+        </div>
+
+        <div class="panel setting island-setting mobile-only">
+          <div class="setting-ico island" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6 20 8v5c0 4.1-3.3 6.6-8 7.4-4.7-.8-8-3.3-8-7.4V8l8-4.4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12.2l2.1 2.1L15.2 10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="setting-body">
+            <h3>小米超级岛<span class="beta">实验</span></h3>
+            <p id="island-status" role="status">正在检查系统支持…</p>
+            <label class="check"><input type="checkbox" id="island-enabled" checked><span>记录时尝试在超级岛显示状态</span></label>
+            <div class="island-extra" id="island-extra" hidden>
+              <div class="island-gates" id="island-gates"></div>
+              <div class="field-group island-business">
+                <label for="island-business">业务标识（正式上岛需填小米审核通过的值）</label>
+                <div class="field-row">
+                  <div class="field-group"><input id="island-business" placeholder="gps_track"></div>
+                  <button id="island-business-save" class="soft">保存</button>
+                </div>
+              </div>
+              <p class="island-note" id="island-test-result"></p>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="island-check" class="soft">重新检测</button>
+            <button id="island-test" class="soft">发送测试</button>
+            <button id="island-diagnose" class="soft" aria-expanded="false" aria-controls="island-extra">查看诊断</button>
+            <button id="island-settings" class="soft">通知设置</button>
+          </div>
+        </div>
+
+        <div class="panel setting mobile-only">
+          <div class="setting-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s6.4-5.6 6.4-10.4A6.4 6.4 0 0 0 5.6 10.6C5.6 15.4 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10.6" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg>
+          </div>
+          <div class="setting-body">
+            <h3>后台定位与自启动</h3>
+            <p>在系统中允许后台定位与自启动，锁屏后仍可持续采集。</p>
+          </div>
+          <div class="actions"><button id="app-settings" class="soft">打开设置</button></div>
+        </div>
+
+        <div class="panel setting mobile-only">
+          <div class="setting-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3.4" y="7.2" width="14.4" height="9.6" rx="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M20.6 10.8v2.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M9.8 9.9 7.6 12.4h2.9l-2.2 2.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="setting-body">
+            <h3>电池策略</h3>
+            <p>允许不受电池优化限制，降低后台被系统回收的概率。</p>
+          </div>
+          <div class="actions"><button id="battery" class="soft">设置</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 沿途回看 ===== -->
+    <section id="viewer" class="page" hidden>
+      <div class="page-head viewer-head">
+        <button id="back-library" class="ghost">
+          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.4 6.2 8.6 12l5.8 5.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          路径库
+        </button>
+        <span id="view-title" class="title-chip"></span>
+        <button id="export-view" class="primary">导出CLP</button>
+      </div>
+
+      <p class="curve-note" id="curve-note"></p>
+
+      <div class="map-card">
+        <div id="map"></div>
+        <p id="map-status" class="map-status">底图加载中…</p>
+      </div>
+
+      <div class="panel" id="shot-review" hidden>
+        <div class="section-head compact">
+          <h3>快门打点 <span class="count-chip" id="shot-count"></span></h3>
+          <button class="soft mobile-only" id="camera-rescan" hidden>从相册补录</button>
+        </div>
+        <select id="shot-picker" aria-label="选择拍摄时刻" hidden></select>
+        <p class="muted" id="shot-detail" aria-live="polite"></p>
+      </div>
+
+      <div class="review panel">
+        <div class="section-head compact">
+          <h3>逐点审阅 <span id="node-number" class="count-chip">0 / 0</span></h3>
+          <label class="check"><input id="show-raw" type="checkbox"><span>原始轨迹</span></label>
+        </div>
+        <input id="node-slider" type="range" min="0" max="0" value="0">
+        <div class="actions node-actions">
+          <button id="prev-node" class="soft">← 上一点</button>
+          <select id="node-picker" aria-label="选择节点"></select>
+          <button id="next-node" class="soft">下一点 →</button>
+        </div>
+        <p class="quality" id="quality"></p>
+        <div id="node-detail" class="detail-grid"></div>
+        <p class="muted">只显示当前节点及以前的轨迹；颜色固定对应节点。修正使用全程数据，非实时滤波。</p>
+      </div>
+    </section>
+
+    </div>
+    <div id="notice" role="status" hidden></div>
+  </main>
+</div>
+
+<!-- 拖入 .clp 直接导入：拖到窗口任意位置都视为导入该路径文件 -->
+<div id="dropzone" hidden>
+  <div class="dropzone-card">
+    <span class="dropzone-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 16.6V5.4M7.6 9.8 12 5.4l4.4 4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.8 15.4v2.4a1.8 1.8 0 0 0 1.8 1.8h10.8a1.8 1.8 0 0 0 1.8-1.8v-2.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </span>
+    <b>松手导入</b>
+    <span id="dropzone-hint">.clp 加入路径库，照片加入待处理（NEF / DNG / JPG / PNG / HEIC）</span>
+  </div>
+</div>
+
+<dialog id="camera" aria-labelledby="camera-title">
+  <div class="camera-heading">
+    <h2 id="camera-title">尼康Z fc</h2>
+    <button class="ghost" id="camera-close" autofocus>完成</button>
+  </div>
+  <label class="camera-toggle">
+    <span><b>快门打点</b><small id="camera-hint"></small></span>
+    <input type="checkbox" id="camera-toggle" role="switch" aria-label="快门打点" aria-describedby="camera-hint">
+  </label>
+  <p id="camera-error" role="alert" hidden></p>
+  <section>
+    <h3>Wi-Fi直连 <span>实验性</span></h3>
+    <p id="camera-status" role="status"></p>
+    <p id="camera-instructions">在相机上打开「连接至智能设备」→「Wi-Fi连接」。手机连上相机热点后，点「连接相机」即可尝试校时。</p>
+    <div class="camera-actions">
+      <button class="soft" id="camera-wifi">选择Wi-Fi</button>
+      <button class="primary" id="camera-connect">连接相机</button>
+      <button class="soft" hidden id="camera-disconnect">断开连接</button>
+      <button class="primary" hidden id="camera-sync">同步时间</button>
+    </div>
+  </section>
+  <section>
+    <h3>SnapBridge联动</h3>
+    <p>在SnapBridge配对相机，在「自动链接」中开启时钟同步和自动下载。选择下载文件夹后，途记按照片拍摄时间打点。延迟下载的照片可在路径详情补录。</p>
+    <div class="camera-actions">
+      <button class="soft" id="camera-snapbridge">打开SnapBridge</button>
+      <button class="soft" id="camera-folder">选择文件夹</button>
+    </div>
+    <div id="camera-folder-info" hidden>
+      <span id="camera-folder-name"></span>
+      <button class="ghost" id="camera-forget">解除授权</button>
+    </div>
+    <p id="camera-folder-status" role="status"></p>
+  </section>
+</dialog>
+
+<dialog id="phone-clock" aria-labelledby="phone-heading">
+  <h2 id="phone-heading">用相机拍下此时钟</h2>
+  <div id="clock-day"></div><strong id="clock-time"></strong><div id="clock-zone"></div>
+  <p>在电脑端「照片补录」中选择这张照片，输入画面时间。</p>
+  <button class="soft" id="hide-clock">完成</button>
+</dialog>
+<dialog id="alignment" aria-labelledby="alignment-title">
+  <h2 id="alignment-title">对齐相机与手机时间</h2><p id="camera-display"></p>
+  <label>照片画面里的手机日期与时间<input id="phone-time" type="datetime-local" step="0.001"></label>
+  <label>手机时区<input id="phone-zone" placeholder="+08:00"></label>
+  <p id="align-result" aria-live="polite">请按照片画面填写，注意跨日和时区。</p>
+  <div class="tools"><button class="soft" id="align-cancel">取消</button><button class="primary" id="align-use" disabled>应用到本批照片</button></div>
+</dialog>
+<dialog id="vault" aria-labelledby="vault-title">
+  <h2 id="vault-title">CLP口令</h2><p>输入手机导出口令。新导入的路径用最新口令加密，旧口令只用于读取历史路径。口令由当前Windows用户加密保管。</p>
+  <input type="password" id="secret" aria-label="口令" autocomplete="off" autofocus placeholder="输入与手机一致的口令">
+  <div class="tools"><button class="soft" id="forget">清除全部口令</button><button class="soft" id="vault-close">取消</button><button class="primary" id="save-key">保存</button></div>
+</dialog>
+<dialog id="choice" aria-labelledby="choice-title"><h2 id="choice-title">确认操作</h2><p id="choice-body"></p>
+  <div class="tools"><button class="soft" id="decline" autofocus>取消</button><button class="primary" id="accept">确认</button></div>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <div class="dialog-ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M6.4 7.4h11.2M9.6 7.4V5.8h4.8v1.6M8.2 7.4l.7 10.4a1.6 1.6 0 0 0 1.6 1.5h3a1.6 1.6 0 0 0 1.6-1.5l.7-10.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <h2 id="confirm-title">删除这条路径？</h2>
+  <p>该路径及本机原始定位点将一并删除。已导出的CLP不受影响。</p>
+  <div class="actions">
+    <button id="keep-route">保留</button>
+    <button id="delete-route" class="danger">删除路径</button>
+  </div>
+</dialog>
+
+<dialog id="confirm-mode">
+  <div class="dialog-ico" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.6 20 8v5c0 4.1-3.3 6.6-8 7.4-4.7-.8-8-3.3-8-7.4V8l8-4.4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8.6v4.2M12 15.8v.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+  </div>
+  <h2>改为直接覆盖原始照片？</h2>
+  <p>写入时会把 GPS 直接写进原始照片文件本身，原片内容将被改变，无法只靠本程序还原。建议同时设置备份目录，写入前会先把原片备份过去。默认的“新建副本”不会改动原片。</p>
+  <div class="actions">
+    <button id="keep-copy">保持新建副本</button>
+    <button id="accept-inplace" class="danger">我了解，改为覆盖原片</button>
+  </div>
+</dialog>
+
+<dialog id="native-notice" aria-labelledby="native-notice-title">
+  <h2 id="native-notice-title"></h2>
+  <p id="native-notice-text"></p>
+  <div class="actions"><button id="native-notice-ok" class="primary">知道了</button></div>
+</dialog>
+
+<script src="leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

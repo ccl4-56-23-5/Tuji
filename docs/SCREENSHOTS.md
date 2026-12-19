@@ -1,8 +1,8 @@
 # 图片来源与公开范围
 
-## 1.5.6+18界面截图
+## 1.5.7+19界面截图
 
-record-mobile.png、library-mobile.png和windows-photos-1280.png来自qa/ui-transitions-152.cjs，使用Edge和Playwright渲染，手机视口390×844，电脑视口1280×900并保存整页。轨迹为合成数据，桥接接口由脚本模拟，未使用真实照片或位置。
+相机连接和快门回看截图来自qa/ui-camera-157.cjs的模拟连接与合成拍摄数据。record-mobile.png、library-mobile.png和windows-photos-1280.png来自qa/ui-transitions-152.cjs，使用Edge和Playwright渲染，手机视口390×844，电脑视口1280×900并保存整页。轨迹为合成数据，桥接接口由脚本模拟，未使用真实照片或位置。
 
 ## 1.5.1历史界面截图
 
