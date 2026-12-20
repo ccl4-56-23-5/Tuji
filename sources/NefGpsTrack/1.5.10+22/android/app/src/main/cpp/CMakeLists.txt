@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(tuji_camera LANGUAGES CXX)
+add_library(tuji_camera SHARED bridge.cpp furble/SmartPairing.cpp furble/Blowfish.cpp)
+target_compile_features(tuji_camera PRIVATE cxx_std_17)
+target_compile_options(tuji_camera PRIVATE -fvisibility=hidden -fstack-protector-strong)
+target_link_options(tuji_camera PRIVATE "-Wl,-z,max-page-size=16384")

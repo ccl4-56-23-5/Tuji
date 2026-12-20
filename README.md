@@ -6,9 +6,9 @@
 
 用 Android 记录旅程，用 Windows 为照片补上拍摄位置。
 
-**Android + Windows · 本机保存 · 多格式照片 GPS · 当前预发行版本 1.5.9+21**
+**Android + Windows · 本机保存 · 多格式照片 GPS · 蓝牙快门专用预发行版本 1.5.10+22**
 
-[下载安装包](https://github.com/ccl4-56-23-5/Tuji/releases/tag/v1.5.9%2B21) · [轨迹怎样计算](#轨迹怎样计算) · [算法详解与公式](docs/TRAJECTORY.md) · [构建源码](BUILD.md)
+[下载安装包](https://github.com/ccl4-56-23-5/Tuji/releases/tag/v1.5.10%2B22) · [轨迹怎样计算](#轨迹怎样计算) · [算法详解与公式](docs/TRAJECTORY.md) · [构建源码](BUILD.md)
 
 </div>
 
@@ -38,12 +38,25 @@ flowchart LR
     E --> F[写入照片 GPS 并读回核对]
 ```
 
+记录页支持显示时钟，路径库支持多选导出ZIP，解压后导入电脑。CLP口令只在运行时由用户提供。路径平滑采用robust-stop-v3，原始数据和历史修正结果保留。
+
+## 蓝牙快门专用测试
+
+适用尼康Z fc。手机和电脑请配套使用1.5.10+22。相机可保持Wi-Fi关闭。机身进入“连接至智能设备”，在“选择以上传(Bluetooth)”中开启“自动选择以上传”。该设置会给新照片加上传标记，测试结束后可自行恢复原设置。途记不下载照片，也不清除传送标记。
+
+1. 途记点“连接相机”，选择蓝牙，首次在机身和手机上确认配对。检查校时、机身时区及夏令时。
+2. 选择快门打点，开始连续记录。进入“管理相机”，等到“待传清单已接通”或“存储卡清单已接通”。刚连上时已存在的照片不打点。
+3. 按机身快门。提示数表示收到了可能与拍摄有关的蓝牙消息，核实数表示拿到有效照片信息并在本次通道中新增了快门标记。两数不必相等。另有整条记录的累计快门数。未核实只加采轨迹，不算成片。
+4. 先拍3张间隔数秒的JPEG，不清空队列再拍。再测纯NEF、RAW+JPEG、连拍、手选旧照、相机休眠和重连。记录相机页的通道状态、提示数、核实数以及卡内成片数。结束并导出CLP，用同版电脑端打开，确认定位来源、时间、海拔与精度。
+
+照片通道不可用时保留BLE提示加采及30秒保底。若提示也收不到，只会保底定位。系统配对成功不代表机身会提供这两项能力。若相机拒绝配对或蓝牙清单，记录可继续，已有轨迹可在电脑按拍摄时间匹配。移动速度快时可用10秒档。
+
 ## 两种记录节奏
 
 在「记录沿途」中选择节奏。单点记录仍可单独使用。
 
 - **定时记录**每10秒请求一次定位，无需连接相机。
-- **快门打点**启动时先请求一次GPS。每当Wi-Fi收到新照片通知，途记随即请求GPS，核实成片后为这次曝光保存标记。从最近一次成片通知重新计时，30秒内没有新快门就再请求一次，此后每30秒一次。相机断开或仅连接蓝牙时，30秒定位仍然继续。
+- **快门打点**启动时先请求一次GPS。当Wi-Fi或蓝牙照片通道发现新增照片，途记随即请求GPS，核实成片后为这次曝光保存标记。从最近一次成片通知重新计时，30秒内没有新快门就再请求一次，此后每30秒一次。相机断开或照片通道不可用时，30秒定位仍然继续。
 
 手机重启后，后台定位和开机启动条件满足时，途记会尝试自动续记。若系统不允许后台恢复，请在开启精确定位后重新打开途记。看到最近定位时间更新、点数继续增加，才表示已经恢复写入。关机期间的空档保留。
 
@@ -52,7 +65,7 @@ flowchart LR
 在「连接相机」里选Wi-Fi或蓝牙，连接方式与记录节奏独立。每次成功建立相机会话，机身支持写时钟时会自动校时一次，不弹二次确认。首次蓝牙配对仍需核对系统配对码。请先确认手机时间、相机时区和夏令时。只有回读吻合才能确认校时成功。
 
 - **Wi-Fi** 在相机上启动智能设备Wi-Fi连接，手机选择相机热点。若系统隐藏热点信息或未识别连接，请点「连接相机」。途记打开或正在记录时，会识别先前确认的热点并尝试重新建立会话。已保存路径可在机身支持时使用「从相机补录」，只读照片信息。
-- **蓝牙** 让机身进入配对模式，在途记中选择对应机身。系统重新连接上次配对的设备时，途记可尝试恢复会话和校时。目前蓝牙不接收逐张成片通知，实时打点请选择Wi-Fi。
+- **蓝牙** 让机身进入配对模式，在途记中选择对应机身。系统重新连接上次配对的设备时，途记可尝试恢复会话和校时。蓝牙快门需要机身提供照片元数据，详见上方测试说明。
 
 成片通知可能迟于实际曝光。半按或未拍成不计，连拍按不同文件号保留，同次RAW和JPEG合并。没有合格定位时只保留标记，定位和海拔均可能缺失。Wi-Fi下机身能否正常按快门、逐张上报及两种方式校时仍待Z fc实机确认。
 
@@ -62,7 +75,7 @@ flowchart LR
 
 <table><tr><td><img src="docs/images/camera-dialog-390.png" alt="相机连接和快门打点设置" width="320"></td><td><img src="docs/images/camera-review-390.png" alt="拍摄标记和路径回看" width="320"></td></tr></table>
 
-<table><tr><td><img src="docs/images/camera-ble-390.png" alt="蓝牙直连" width="320"></td><td><img src="docs/images/camera-fix-390.png" alt="快门实测和定位时间" width="320"></td></tr></table>
+<table><tr><td><img src="docs/images/camera-ble-linked-390.png" alt="蓝牙快门模拟" width="320"></td><td><img src="docs/images/camera-fix-390.png" alt="快门实测和定位时间" width="320"></td></tr></table>
 
 ## 轨迹记录和照片补录
 
@@ -203,7 +216,7 @@ $$
 
 ### 边界与多轨迹如何处理
 
-| 情况 | 当前 1.5.9+21 的行为 |
+| 情况 | 当前 1.5.10+22 的行为 |
 | --- | --- |
 | 相同时间有多个定位 | 照片匹配索引保留水平精度 `hacc` 较小的合格点 |
 | 定位精度低或缺失 | 匹配索引仅使用 `hacc` 非空且不大于 100 米的节点 |
@@ -220,15 +233,14 @@ $$
 
 ## 下载与安装
 
-当前预发行版本 **1.5.9+21**。Android 包名 `app.nefgpstrack`，版本码 **21**，工程最低版本 **Android 8.0（API 26）**。电脑端为 Windows 桌面程序，使用 WebView2 界面。
+蓝牙快门专用预发行版本 **1.5.10+22**。Android 包名 `app.nefgpstrack`，版本码 **22**，工程最低版本 **Android 8.0（API 26）**。电脑端为 Windows 桌面程序，使用 WebView2 界面。
 
 | 下载 | 用途 |
 | --- | --- |
-| [Android APK](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.9%2B21/NefGpsTrack-Android-1.5.9%2B21.apk) | 手机记录与导出轨迹 |
-| **[Windows 安装器，推荐](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.9%2B21/NefGpsTrack-Setup-1.5.9%2B21.exe)** | 首次选择安装位置，已有安装按原位置升级 |
-| [Windows 便携主程序](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.9%2B21/NefGpsTrack-Windows-1.5.9%2B21.exe) | 直接运行主程序或便携部署 |
-| [发布源码 ZIP](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.9%2B21/Tuji-Source-1.5.9%2B21.zip) | 与 `v1.5.9+21` 标签对应的发布时源码快照 |
-| [SHA256SUMS.txt](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.9%2B21/SHA256SUMS.txt) | 校验上述下载文件 |
+| [Android APK](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.10%2B22/NefGpsTrack-Android-1.5.10%2B22.apk) | 手机记录与导出轨迹 |
+| **[Windows 安装器，推荐](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.10%2B22/NefGpsTrack-Setup-1.5.10%2B22.exe)** | 首次选择安装位置，已有安装按原位置升级 |
+| [Windows 便携主程序](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.10%2B22/NefGpsTrack-Windows-1.5.10%2B22.exe) | 直接运行主程序或便携部署 |
+| [SHA256SUMS.txt](https://github.com/ccl4-56-23-5/Tuji/releases/download/v1.5.10%2B22/SHA256SUMS.txt) | 校验上述下载文件 |
 
 最新图文文档随 `main` 更新；要同时获取当前文档与源码，可使用 **Code → Download ZIP** 或克隆仓库。
 
@@ -283,7 +295,7 @@ Windows 数据随安装目录保存：
     程序数据/        settings.json、安装信息、日志等
 ```
 
-安装器检测到有效安装后按原位置升级，保留 `data/`。旧版用户目录的数据可迁移，旧目录保留；卸载提供是否保留数据的选择。完整安装、升级、迁移和卸载的人工验收状态见 [设备验收清单](sources/NefGpsTrack/1.5.9+21/qa/device_acceptance.md)。
+安装器检测到有效安装后按原位置升级，保留 `data/`。旧版用户目录的数据可迁移，旧目录保留；卸载提供是否保留数据的选择。完整安装、升级、迁移和卸载的人工验收状态见 [设备验收清单](sources/NefGpsTrack/1.5.10+22/qa/device_acceptance.md)。
 
 轨迹库与照片处理在本机进行，地图底图使用 OpenStreetMap 在线瓦片。CLP使用运行时输入的口令。公开仓库不包含原始轨迹文件、用户照片或发行签名材料。
 
@@ -319,10 +331,10 @@ Windows 数据随安装目录保存：
 
 ## 源码与验证
 
-源码目录沿用工程名 [NefGpsTrack](sources/NefGpsTrack/1.5.9+21/)。手机定位记录在 [android](sources/NefGpsTrack/1.5.9+21/android/)，电脑端在 [windows](sources/NefGpsTrack/1.5.9+21/windows/)，共享实现和测试分别在 [shared](sources/NefGpsTrack/1.5.9+21/shared/) 与 [qa](sources/NefGpsTrack/1.5.9+21/qa/)。
+源码目录沿用工程名 [NefGpsTrack](sources/NefGpsTrack/1.5.10+22/)。手机定位记录在 [android](sources/NefGpsTrack/1.5.10+22/android/)，电脑端在 [windows](sources/NefGpsTrack/1.5.10+22/windows/)，共享实现和测试分别在 [shared](sources/NefGpsTrack/1.5.10+22/shared/) 与 [qa](sources/NefGpsTrack/1.5.10+22/qa/)。
 
 ```text
-sources/NefGpsTrack/1.5.9+21/
+sources/NefGpsTrack/1.5.10+22/
   android/      定位服务、轨迹数据库、Android 应用和 Gradle Wrapper
   windows/      曲线、时间匹配、照片 GPS 写入与 ExifTool 分发包
   installer/    Windows 安装器
@@ -334,6 +346,6 @@ docs/           算法详解、演示曲线与界面截图
 build-android.ps1
 ```
 
-[构建说明](BUILD.md) · [轨迹算法详解](docs/TRAJECTORY.md) · [版本说明](sources/NefGpsTrack/1.5.9+21/README.md) · [CLP 格式](sources/NefGpsTrack/1.5.9+21/CLP_FORMAT.md) · [完整维护文档](sources/NefGpsTrack/1.5.9+21/维护文档.md) · [公开源码说明](PUBLICATION.md)
+[构建说明](BUILD.md) · [轨迹算法详解](docs/TRAJECTORY.md) · [版本说明](sources/NefGpsTrack/1.5.10+22/README.md) · [CLP 格式](sources/NefGpsTrack/1.5.10+22/CLP_FORMAT.md) · [完整维护文档](sources/NefGpsTrack/1.5.10+22/维护文档.md) · [公开源码说明](PUBLICATION.md)
 
 新版构建与验证范围见[构建指南](BUILD.md)和[测试说明](VALIDATION.md)。
