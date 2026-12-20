@@ -96,8 +96,10 @@ public class BluetoothPhotosTest implements BluetoothPhotos.Sink {
         assertEquals(0,candidates);
     }
     @Test public void malformedAndStaleResponsesCannotCreateMarkers()throws Exception{
-        assertThrows(IOException.class,()->BluetoothPhotos.handles(buf().putInt(-1).flip(),false));
-        assertThrows(IOException.class,()->BluetoothPhotos.handles(buf().putInt(43).flip(),true));
+        ByteBuffer negative=buf().putInt(-1),shortHeader=buf().putInt(43);
+        negative.flip();shortHeader.flip();
+        assertThrows(IOException.class,()->BluetoothPhotos.handles(negative,false));
+        assertThrows(IOException.class,()->BluetoothPhotos.handles(shortHeader,true));
         initial();reply(88,0x9521,list(7));assertThrows(IOException.class,client()::open);
         assertTrue(photos.isEmpty());
     }
